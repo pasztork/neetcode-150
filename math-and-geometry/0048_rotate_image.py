@@ -9,15 +9,11 @@ class Solution:
             ny = math.sin(3 * math.pi / 2) * (x - mid) + math.cos(3 * math.pi / 2) * (y - mid)
             return round(nx + mid), round(ny + mid)
 
-        visited = set()
-        for i in range(n):
-            for j in range(n):
-                if (i, j) in visited:
-                    continue
+        for i in range(n // 2):
+            for j in range((n + 1) // 2):
                 nxt = matrix[i][j]
                 ni, nj = rotate_cw_90(i, j)
                 for _ in range(4):
-                    visited.add((ni, nj))
                     tmp = matrix[ni][nj]
                     matrix[ni][nj] = nxt
                     nxt = tmp
