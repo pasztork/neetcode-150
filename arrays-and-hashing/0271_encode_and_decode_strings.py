@@ -15,7 +15,6 @@ class Solution:
         return res
 
 
-
 s = Solution()
 assert sorted(s.decode(s.encode(['Hello', 'World']))) == ['Hello', 'World']
 assert sorted(s.decode(s.encode(['']))) == ['']
